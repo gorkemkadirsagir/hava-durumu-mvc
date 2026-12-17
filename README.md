@@ -2,6 +2,8 @@
 
 Seçilen şehrin güncel hava durumunu gösteren ASP.NET Core MVC uygulaması. Veriler OpenWeather API'sinden gelir.
 
+![Hava durumu ekranı](docs/ekran.png)
+
 ## Öne çıkanlar
 
 - `IWeatherService` arayüzü ve `HttpClient` ile ayrı servis katmanı
