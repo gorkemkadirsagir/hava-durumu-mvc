@@ -1,0 +1,47 @@
+@model HavaDurumuMvc.Models.WeatherViewModel
+@{
+    ViewData["Title"] = $"Hava Durumu – {Model.SelectedCity}";
+}
+
+<main class="weather-page">
+    <section class="weather-shell" aria-label="Hava durumu">
+        <div class="eyebrow">GÜNLÜK HAVA DURUMU</div>
+
+        <form asp-controller="Weather" asp-action="Index" method="get" class="city-buttons" role="group" aria-label="Şehir seçimi">
+            @foreach (var sehir in HazirSehirler.Liste)
+            {
+                var aktif = sehir == Model.SelectedCity;
+                <button type="submit" name="city" value="@sehir"
+                        class="city-btn @(aktif ? "active" : "")"
+                        aria-pressed="@(aktif ? "true" : "false")">@sehir</button>
+            }
+        </form>
+
+        @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+        {
+            <div class="error-box" role="alert">@Model.ErrorMessage</div>
+        }
+        else
+        {
+            @if (!string.IsNullOrWhiteSpace(Model.NoticeMessage))
+            {
+                <div class="notice-box" role="status">@Model.NoticeMessage</div>
+            }
+            <article class="weather-card" aria-live="polite">
+                <div class="weather-top">
+                    <div>
+                        <div class="city-name">@Model.SelectedCity@if (!string.IsNullOrWhiteSpace(Model.Country)) { <span>, @Model.Country</span> }</div>
+                        <div class="condition">@Model.Description</div>
+                    </div>
+                    <div class="weather-symbol" aria-hidden="true">@Model.WeatherSymbol</div>
+                </div>
+                <div class="temperature">@Model.TemperatureText</div>
+                <div class="feels">Hissedilen @Model.FeelsLikeC.ToString("0")°</div>
+                <div class="weather-details">
+                    <div><span class="detail-icon">💧</span><span><small>Nem</small><strong>%@Model.Humidity</strong></span></div>
+                    <div><span class="detail-icon">🌬️</span><span><small>Rüzgâr</small><strong>@Model.WindSpeed.ToString("0.0") m/s</strong></span></div>
+                </div>
+            </article>
+        }
+    </section>
+</main>
